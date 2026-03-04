@@ -1,0 +1,10 @@
+.\objects\intp.o: ..\code\source\1_driver_s\intp.c
+.\objects\intp.o: ..\code\head\1_driver_h\userdefine.h
+.\objects\intp.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\Cmsemicon\BAT32G139\1.00.00\Device\Include\BAT32G139.h
+.\objects\intp.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include\core_cm0plus.h
+.\objects\intp.o: D:\01.install\keil\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\intp.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include\cmsis_version.h
+.\objects\intp.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include\cmsis_compiler.h
+.\objects\intp.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include\cmsis_armcc.h
+.\objects\intp.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\Cmsemicon\BAT32G139\1.00.00\Device\Include\system_BAT32G139.h
+.\objects\intp.o: ..\code\head\1_driver_h\intp.h

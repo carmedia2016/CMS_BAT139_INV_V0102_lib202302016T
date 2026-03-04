@@ -1,0 +1,612 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000         ;/******************************************************
+                       ********************//**
+    2 00000000         ; * @file     startup_BAT32G139.s
+    3 00000000         ; * @brief    CMSIS Cortex-M ARMv6-M based Core Device S
+                       tartup File for
+    4 00000000         ; *           Device BAT32G139
+    5 00000000         ; * @version  V1.00
+    6 00000000         ; * @date     2019/04/24
+    7 00000000         ; ******************************************************
+                       ************************/
+    8 00000000         ;/*
+    9 00000000         ; * Copyright (c) 2009-2016 ARM Limited. All rights rese
+                       rved.
+   10 00000000         ; *
+   11 00000000         ; * SPDX-License-Identifier: Apache-2.0
+   12 00000000         ; *
+   13 00000000         ; * Licensed under the Apache License, Version 2.0 (the 
+                       License); you may
+   14 00000000         ; * not use this file except in compliance with the Lice
+                       nse.
+   15 00000000         ; * You may obtain a copy of the License at
+   16 00000000         ; *
+   17 00000000         ; * www.apache.org/licenses/LICENSE-2.0
+   18 00000000         ; *
+   19 00000000         ; * Unless required by applicable law or agreed to in wr
+                       iting, software
+   20 00000000         ; * distributed under the License is distributed on an A
+                       S IS BASIS, WITHOUT
+   21 00000000         ; * WARRANTIES OR CONDITIONS OF ANY KIND, either express
+                        or implied.
+   22 00000000         ; * See the License for the specific language governing 
+                       permissions and
+   23 00000000         ; * limitations under the License.
+   24 00000000         ; */
+   25 00000000         ;/*
+   26 00000000         
+   27 00000000         ;//-------- <<< Use Configuration Wizard in Context Menu
+                        >>> ------------------
+   28 00000000         ;*/
+   29 00000000         
+   30 00000000         
+   31 00000000         ; <h> Stack Configuration
+   32 00000000         ;   <o> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
+   33 00000000         ; </h>
+   34 00000000         
+   35 00000000         
+   36 00000000         
+   37 00000000         ; Vector Table Mapped to Address 0 at Reset
+   38 00000000         
+   39 00000000                 AREA             RESET_ram, DATA, READONLY
+   40 00000000                 EXPORT           __Vectors_ram
+   41 00000000         
+   42 00000000                 EXPORT           __Vectors_Size_ram
+   43 00000000         
+   44 00000000 00000000 
+                       __Vectors_ram
+                               DCD              0           ; Top of Stack
+   45 00000004 00000000        DCD              0           ; Reset Handler
+   46 00000008 00000000        DCD              NMI_Handler ; NMI Handler
+
+
+
+ARM Macro Assembler    Page 2 
+
+
+   47 0000000C 00000000        DCD              HardFault_Handler ; Hard Fault 
+                                                            Handler
+   48 00000010 00000000        DCD              0           ; Reserved
+   49 00000014 00000000        DCD              0           ; Reserved
+   50 00000018 00000000        DCD              0           ; Reserved
+   51 0000001C 00000000        DCD              0           ; Reserved
+   52 00000020 00000000        DCD              0           ; Reserved
+   53 00000024 00000000        DCD              0           ; Reserved
+   54 00000028 00000000        DCD              0           ; Reserved
+   55 0000002C 00000000        DCD              SVC_Handler ; SVCall Handler
+   56 00000030 00000000        DCD              0           ; Reserved
+   57 00000034 00000000        DCD              0           ; Reserved
+   58 00000038 00000000        DCD              PendSV_Handler ; PendSV Handler
+                                                            
+   59 0000003C 00000000        DCD              SysTick_Handler 
+                                                            ; SysTick Handler
+   60 00000040         
+   61 00000040         ; External Interrupts
+   62 00000040         ; ToDo:  Add here the vectors for the device specific ex
+                       ternal interrupts handler
+   63 00000040 00000000        DCD              IRQ00_Handler ;  LVI IRQ 
+   64 00000044 00000000        DCD              IRQ01_Handler ;  INTP0 or INTP6
+                                                              IRQ 
+   65 00000048 00000000        DCD              IRQ02_Handler ;  INTP1 or INTP7
+                                                              IRQ 
+   66 0000004C 00000000        DCD              IRQ03_Handler ;  INTP2 or INTP8
+                                                              IRQ 
+   67 00000050 00000000        DCD              IRQ04_Handler ;  INTP3 or INTP9
+                                                              IRQ 
+   68 00000054 00000000        DCD              IRQ05_Handler ;  INTP4 or INTP1
+                                                            0 IRQ 
+   69 00000058 00000000        DCD              IRQ06_Handler ;  INTP5 or INTP1
+                                                            1 IRQ 
+   70 0000005C 00000000        DCD              IRQ07_Handler ;  ST2/SPI20/IIC2
+                                                            0 IRQ
+   71 00000060 00000000        DCD              IRQ08_Handler ;  SR2/SPI21/IIC2
+                                                            1 IRQ
+   72 00000064 00000000        DCD              IRQ09_Handler ;  SRE2 IRQ 
+   73 00000068 00000000        DCD              IRQ10_Handler ;  ST0/SPI00/IIC0
+                                                            0 IRQ
+   74 0000006C 00000000        DCD              IRQ11_Handler ;  SR0/SPI01/IIC0
+                                                            1 IRQ
+   75 00000070 00000000        DCD              IRQ12_Handler ;  SRE0 or TM01H 
+                                                            IRQ 
+   76 00000074 00000000        DCD              IRQ13_Handler ;  ST1/SPI10/IIC1
+                                                            0 IRQ
+   77 00000078 00000000        DCD              IRQ14_Handler ;  SR1/SPI11/IIC1
+                                                            1 IRQ
+   78 0000007C 00000000        DCD              IRQ15_Handler ;  SRE1 or TM03H 
+                                                            IRQ 
+   79 00000080 00000000        DCD              IRQ16_Handler 
+                                                            ;  IICA or DIV IRQ
+   80 00000084 00000000        DCD              IRQ17_Handler ;  TM00 IRQ
+   81 00000088 00000000        DCD              IRQ18_Handler ;  TM01 IRQ
+   82 0000008C 00000000        DCD              IRQ19_Handler ;  TM02 IRQ
+   83 00000090 00000000        DCD              IRQ20_Handler ;  TM03 IRQ
+   84 00000094 00000000        DCD              IRQ21_Handler ;  ADC IRQ
+   85 00000098 00000000        DCD              IRQ22_Handler ;  RTC or IT IRQ
+   86 0000009C 00000000        DCD              IRQ23_Handler ;  KEY IRQ
+
+
+
+ARM Macro Assembler    Page 3 
+
+
+   87 000000A0 00000000        DCD              IRQ24_Handler ;  CMP0 IRQ
+   88 000000A4 00000000        DCD              IRQ25_Handler ;  CMP1 IRQ
+   89 000000A8 00000000        DCD              IRQ26_Handler ;  TMA IRQ
+   90 000000AC 00000000        DCD              IRQ27_Handler ;  TMM0 IRQ
+   91 000000B0 00000000        DCD              IRQ28_Handler ;  TMM1 IRQ
+   92 000000B4 00000000        DCD              IRQ29_Handler ;  TMB IRQ
+   93 000000B8 00000000        DCD              IRQ30_Handler ;  TMC IRQ
+   94 000000BC 00000000        DCD              IRQ31_Handler ;  FMC IRQ
+   95 000000C0         __Vectors_End_ram
+   96 000000C0         
+   97 000000C0 000000C0 
+                       __Vectors_Size_ram
+                               EQU              __Vectors_End_ram - __Vectors_r
+am
+   98 000000C0         
+   99 000000C0                 AREA             |.text|, CODE, READONLY
+  100 00000000         
+  101 00000000         
+  102 00000000         
+  103 00000000         
+  104 00000000                 IMPORT           NMI_Handler ; NMI Handler
+  105 00000000                 IMPORT           HardFault_Handler ; Hard Fault 
+                                                            Handler
+  106 00000000                 IMPORT           SVC_Handler ; SVCall Handler
+  107 00000000                 IMPORT           PendSV_Handler ; PendSV Handler
+                                                            
+  108 00000000                 IMPORT           SysTick_Handler 
+                                                            ; SysTick Handler
+  109 00000000         
+  110 00000000         
+  111 00000000                 IMPORT           IRQ00_Handler          [WEAK]
+  112 00000000                 IMPORT           IRQ01_Handler          [WEAK]
+  113 00000000                 IMPORT           IRQ02_Handler          [WEAK]
+  114 00000000                 IMPORT           IRQ03_Handler          [WEAK]
+  115 00000000                 IMPORT           IRQ04_Handler          [WEAK]
+  116 00000000                 IMPORT           IRQ05_Handler          [WEAK]
+  117 00000000                 IMPORT           IRQ06_Handler          [WEAK]
+  118 00000000                 IMPORT           IRQ07_Handler          [WEAK]
+  119 00000000                 IMPORT           IRQ08_Handler          [WEAK]
+  120 00000000                 IMPORT           IRQ09_Handler          [WEAK]
+  121 00000000                 IMPORT           IRQ10_Handler          [WEAK]
+  122 00000000                 IMPORT           IRQ11_Handler          [WEAK]
+  123 00000000                 IMPORT           IRQ12_Handler          [WEAK]
+  124 00000000                 IMPORT           IRQ13_Handler ;  ST1/SPI10/IIC1
+                                                            0 IRQ
+  125 00000000                 IMPORT           IRQ14_Handler          [WEAK]
+  126 00000000                 IMPORT           IRQ15_Handler          [WEAK]
+  127 00000000                 IMPORT           IRQ16_Handler          [WEAK]
+  128 00000000                 IMPORT           IRQ17_Handler          [WEAK]
+  129 00000000                 IMPORT           IRQ18_Handler          [WEAK]
+  130 00000000                 IMPORT           IRQ19_Handler          [WEAK]
+  131 00000000                 IMPORT           IRQ20_Handler          [WEAK]
+  132 00000000                 IMPORT           IRQ21_Handler          [WEAK]
+  133 00000000                 IMPORT           IRQ22_Handler          [WEAK]
+  134 00000000                 IMPORT           IRQ23_Handler          [WEAK]
+  135 00000000                 IMPORT           IRQ24_Handler          [WEAK]
+  136 00000000                 IMPORT           IRQ25_Handler          [WEAK]
+  137 00000000                 IMPORT           IRQ26_Handler          [WEAK]
+  138 00000000                 IMPORT           IRQ27_Handler          [WEAK]
+
+
+
+ARM Macro Assembler    Page 4 
+
+
+  139 00000000                 IMPORT           IRQ28_Handler          [WEAK]
+  140 00000000                 IMPORT           IRQ29_Handler          [WEAK]
+  141 00000000                 IMPORT           IRQ30_Handler          [WEAK]
+  142 00000000                 IMPORT           IRQ31_Handler          [WEAK]
+  143 00000000         
+  144 00000000         
+  145 00000000                 END
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M0+ --apcs=inter
+work --depend=.\objects\startup_bat32g139_ram.d -o.\objects\startup_bat32g139_r
+am.o -I.\RTE\Device\BAT32G139GK48FA -I.\RTE\_BAT32G139GH48 -IC:\Users\chenzhica
+i\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include -IC:\Users\chenzhi
+cai\AppData\Local\Arm\Packs\Cmsemicon\BAT32G139\1.00.00\Device\Include --predef
+ine="__UVISION_VERSION SETA 533" --predefine="_RTE_ SETA 1" --predefine="_RTE_ 
+SETA 1" --list=.\listings\startup_bat32g139_ram.lst RTE\Device\BAT32G139GK48FA\
+startup_BAT32G139_ram.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+RESET_ram 00000000
+
+Symbol: RESET_ram
+   Definitions
+      At line 39 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      None
+Comment: RESET_ram unused
+__Vectors_End_ram 000000C0
+
+Symbol: __Vectors_End_ram
+   Definitions
+      At line 95 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 97 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: __Vectors_End_ram used once
+__Vectors_ram 00000000
+
+Symbol: __Vectors_ram
+   Definitions
+      At line 44 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 40 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+      At line 97 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+
+3 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+.text 00000000
+
+Symbol: .text
+   Definitions
+      At line 99 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      None
+Comment: .text unused
+1 symbol
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Absolute symbols
+
+__Vectors_Size_ram 000000C0
+
+Symbol: __Vectors_Size_ram
+   Definitions
+      At line 97 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 42 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: __Vectors_Size_ram used once
+1 symbol
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+External symbols
+
+HardFault_Handler 00000000
+
+Symbol: HardFault_Handler
+   Definitions
+      At line 105 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 47 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: HardFault_Handler used once
+IRQ00_Handler 00000000
+
+Symbol: IRQ00_Handler
+   Definitions
+      At line 111 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 63 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ00_Handler used once
+IRQ01_Handler 00000000
+
+Symbol: IRQ01_Handler
+   Definitions
+      At line 112 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 64 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ01_Handler used once
+IRQ02_Handler 00000000
+
+Symbol: IRQ02_Handler
+   Definitions
+      At line 113 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 65 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ02_Handler used once
+IRQ03_Handler 00000000
+
+Symbol: IRQ03_Handler
+   Definitions
+      At line 114 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 66 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ03_Handler used once
+IRQ04_Handler 00000000
+
+Symbol: IRQ04_Handler
+   Definitions
+      At line 115 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 67 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ04_Handler used once
+IRQ05_Handler 00000000
+
+Symbol: IRQ05_Handler
+   Definitions
+      At line 116 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 68 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ05_Handler used once
+IRQ06_Handler 00000000
+
+Symbol: IRQ06_Handler
+
+
+
+ARM Macro Assembler    Page 2 Alphabetic symbol ordering
+External symbols
+
+   Definitions
+      At line 117 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 69 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ06_Handler used once
+IRQ07_Handler 00000000
+
+Symbol: IRQ07_Handler
+   Definitions
+      At line 118 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 70 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ07_Handler used once
+IRQ08_Handler 00000000
+
+Symbol: IRQ08_Handler
+   Definitions
+      At line 119 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 71 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ08_Handler used once
+IRQ09_Handler 00000000
+
+Symbol: IRQ09_Handler
+   Definitions
+      At line 120 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 72 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ09_Handler used once
+IRQ10_Handler 00000000
+
+Symbol: IRQ10_Handler
+   Definitions
+      At line 121 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 73 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ10_Handler used once
+IRQ11_Handler 00000000
+
+Symbol: IRQ11_Handler
+   Definitions
+      At line 122 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 74 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ11_Handler used once
+IRQ12_Handler 00000000
+
+Symbol: IRQ12_Handler
+   Definitions
+      At line 123 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 75 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ12_Handler used once
+IRQ13_Handler 00000000
+
+Symbol: IRQ13_Handler
+   Definitions
+      At line 124 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+
+
+
+ARM Macro Assembler    Page 3 Alphabetic symbol ordering
+External symbols
+
+      At line 76 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ13_Handler used once
+IRQ14_Handler 00000000
+
+Symbol: IRQ14_Handler
+   Definitions
+      At line 125 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 77 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ14_Handler used once
+IRQ15_Handler 00000000
+
+Symbol: IRQ15_Handler
+   Definitions
+      At line 126 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 78 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ15_Handler used once
+IRQ16_Handler 00000000
+
+Symbol: IRQ16_Handler
+   Definitions
+      At line 127 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 79 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ16_Handler used once
+IRQ17_Handler 00000000
+
+Symbol: IRQ17_Handler
+   Definitions
+      At line 128 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 80 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ17_Handler used once
+IRQ18_Handler 00000000
+
+Symbol: IRQ18_Handler
+   Definitions
+      At line 129 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 81 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ18_Handler used once
+IRQ19_Handler 00000000
+
+Symbol: IRQ19_Handler
+   Definitions
+      At line 130 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 82 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ19_Handler used once
+IRQ20_Handler 00000000
+
+Symbol: IRQ20_Handler
+   Definitions
+      At line 131 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 83 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ20_Handler used once
+IRQ21_Handler 00000000
+
+
+
+ARM Macro Assembler    Page 4 Alphabetic symbol ordering
+External symbols
+
+
+Symbol: IRQ21_Handler
+   Definitions
+      At line 132 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 84 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ21_Handler used once
+IRQ22_Handler 00000000
+
+Symbol: IRQ22_Handler
+   Definitions
+      At line 133 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 85 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ22_Handler used once
+IRQ23_Handler 00000000
+
+Symbol: IRQ23_Handler
+   Definitions
+      At line 134 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 86 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ23_Handler used once
+IRQ24_Handler 00000000
+
+Symbol: IRQ24_Handler
+   Definitions
+      At line 135 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 87 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ24_Handler used once
+IRQ25_Handler 00000000
+
+Symbol: IRQ25_Handler
+   Definitions
+      At line 136 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 88 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ25_Handler used once
+IRQ26_Handler 00000000
+
+Symbol: IRQ26_Handler
+   Definitions
+      At line 137 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 89 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ26_Handler used once
+IRQ27_Handler 00000000
+
+Symbol: IRQ27_Handler
+   Definitions
+      At line 138 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 90 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ27_Handler used once
+IRQ28_Handler 00000000
+
+Symbol: IRQ28_Handler
+   Definitions
+
+
+
+ARM Macro Assembler    Page 5 Alphabetic symbol ordering
+External symbols
+
+      At line 139 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 91 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ28_Handler used once
+IRQ29_Handler 00000000
+
+Symbol: IRQ29_Handler
+   Definitions
+      At line 140 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 92 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ29_Handler used once
+IRQ30_Handler 00000000
+
+Symbol: IRQ30_Handler
+   Definitions
+      At line 141 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 93 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ30_Handler used once
+IRQ31_Handler 00000000
+
+Symbol: IRQ31_Handler
+   Definitions
+      At line 142 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 94 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: IRQ31_Handler used once
+NMI_Handler 00000000
+
+Symbol: NMI_Handler
+   Definitions
+      At line 104 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 46 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: NMI_Handler used once
+PendSV_Handler 00000000
+
+Symbol: PendSV_Handler
+   Definitions
+      At line 107 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 58 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: PendSV_Handler used once
+SVC_Handler 00000000
+
+Symbol: SVC_Handler
+   Definitions
+      At line 106 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 55 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+Comment: SVC_Handler used once
+SysTick_Handler 00000000
+
+Symbol: SysTick_Handler
+   Definitions
+      At line 108 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+   Uses
+      At line 59 in file RTE\Device\BAT32G139GK48FA\startup_BAT32G139_ram.s
+
+
+
+ARM Macro Assembler    Page 6 Alphabetic symbol ordering
+External symbols
+
+Comment: SysTick_Handler used once
+37 symbols
+374 symbols in table

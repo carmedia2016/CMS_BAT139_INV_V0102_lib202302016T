@@ -1,0 +1,13 @@
+.\objects\retarget.o: ..\code\source\1_driver_s\retarget.c
+.\objects\retarget.o: D:\01.install\keil\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\retarget.o: D:\01.install\keil\ARM\ARMCC\Bin\..\include\rt_misc.h
+.\objects\retarget.o: D:\01.install\keil\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\retarget.o: D:\01.install\keil\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\retarget.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\Cmsemicon\BAT32G139\1.00.00\Device\Include\BAT32G139.h
+.\objects\retarget.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include\core_cm0plus.h
+.\objects\retarget.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include\cmsis_version.h
+.\objects\retarget.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include\cmsis_compiler.h
+.\objects\retarget.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include\cmsis_armcc.h
+.\objects\retarget.o: C:\Users\chenzhicai\AppData\Local\Arm\Packs\Cmsemicon\BAT32G139\1.00.00\Device\Include\system_BAT32G139.h
+.\objects\retarget.o: ..\code\head\1_driver_h\userdefine.h
+.\objects\retarget.o: ..\code\head\1_driver_h\sci.h
